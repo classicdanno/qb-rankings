@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFL QB Rankings 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0ece4;
+    --muted: #888;
+    --accent: #e8d5a0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 4rem 2rem 2rem;
+    max-width: 860px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .site-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    margin-top: 1rem;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .last-updated {
+    margin-top: 0.4rem;
+    font-size: 12px;
+    color: #555;
+  }
+
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  .tier-block {
+    margin-bottom: 3.5rem;
+  }
+
+  .tier-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .tier-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .tier-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .tier-count {
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 0.05em;
+  }
+
+  /* Tier colors */
+  .tier-elite .tier-label  { background: #e8d5a0; color: #0d0d0d; }
+  .tier-great .tier-label  { background: #7ea8c9; color: #0d0d0d; }
+  .tier-good .tier-label   { background: #8ab58a; color: #0d0d0d; }
+  .tier-average .tier-label{ background: #b8956a; color: #0d0d0d; }
+  .tier-below .tier-label  { background: #a07070; color: #0d0d0d; }
+  .tier-rebuild .tier-label{ background: #666; color: #f0ece4; }
+
+  .qb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+
+  .qb-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: default;
+  }
+
+  .qb-card:hover {
+    border-color: rgba(255,255,255,0.18);
+    background: var(--surface2);
+  }
+
+  .rank-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #444;
+    min-width: 28px;
+    text-align: right;
+  }
+
+  .qb-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .qb-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .qb-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .team-badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: #555;
+    text-align: right;
+    text-transform: uppercase;
+    min-width: 36px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: #444;
+    border-top: 1px solid var(--border);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="site-label">Personal Rankings</p>
+  <h1>NFL QB<br><span>Rankings</span></h1>
+  <p class="subtitle">All 32 starting quarterbacks, ranked by tier.</p>
+  <p class="last-updated">Last updated: May 2025</p>
+</header>
+
+<main>
+
+  <!-- ── ELITE ───────────────────────────────────── -->
+  <div class="tier-block tier-elite">
+    <div class="tier-header">
+      <span class="tier-label">Elite</span>
+      <div class="tier-line"></div>
+      <span class="tier-count">4 QBs</span>
+    </div>
+    <div class="qb-grid">
+      <div class="qb-card"><span class="rank-num">1</span><div class="qb-info"><div class="qb-name">Patrick Mahomes</div><div class="qb-meta">#15 · Kansas City Chiefs</div></div><span class="team-badge">KC</span></div>
+      <div class="qb-card"><span class="rank-num">2</span><div class="qb-info"><div class="qb-name">Josh Allen</div><div class="qb-meta">#17 · Buffalo Bills</div></div><span class="team-badge">BUF</span></div>
+      <div class="qb-card"><span class="rank-num">3</span><div class="qb-info"><div class="qb-name">Lamar Jackson</div><div class="qb-meta">#8 · Baltimore Ravens</div></div><span class="team-badge">BAL</span></div>
+      <div class="qb-card"><span class="rank-num">4</span><div class="qb-info"><div class="qb-name">Joe Burrow</div><div class="qb-meta">#9 · Cincinnati Bengals</div></div><span class="team-badge">CIN</span></div>
+    </div>
+  </div>
+
+  <!-- ── GREAT ───────────────────────────────────── -->
+  <div class="tier-block tier-great">
+    <div class="tier-header">
+      <span class="tier-label">Great</span>
+      <div class="tier-line"></div>
+      <span class="tier-count">6 QBs</span>
+    </div>
+    <div class="qb-grid">
+      <div class="qb-card"><span class="rank-num">5</span><div class="qb-info"><div class="qb-name">Jalen Hurts</div><div class="qb-meta">#1 · Philadelphia Eagles</div></div><span class="team-badge">PHI</span></div>
+      <div class="qb-card"><span class="rank-num">6</span><div class="qb-info"><div class="qb-name">Dak Prescott</div><div class="qb-meta">#4 · Dallas Cowboys</div></div><span class="team-badge">DAL</span></div>
+      <div class="qb-card"><span class="rank-num">7</span><div class="qb-info"><div class="qb-name">Justin Herbert</div><div class="qb-meta">#10 · Los Angeles Chargers</div></div><span class="team-badge">LAC</span></div>
+      <div class="qb-card"><span class="rank-num">8</span><div class="qb-info"><div class="qb-name">Tua Tagovailoa</div><div class="qb-meta">#1 · Miami Dolphins</div></div><span class="team-badge">MIA</span></div>
+      <div class="qb-card"><span class="rank-num">9</span><div class="qb-info"><div class="qb-name">C.J. Stroud</div><div class="qb-meta">#7 · Houston Texans</div></div><span class="team-badge">HOU</span></div>
+      <div class="qb-card"><span class="rank-num">10</span><div class="qb-info"><div class="qb-name">Jordan Love</div><div class="qb-meta">#10 · Green Bay Packers</div></div><span class="team-badge">GB</span></div>
+    </div>
+  </div>
+
+  <!-- ── GOOD ────────────────────────────────────── -->
+  <div class="tier-block tier-good">
+    <div class="tier-header">
+      <span class="tier-label">Good</span>
+      <div class="tier-line"></div>
+      <span class="tier-count">8 QBs</span>
+    </div>
+    <div class="qb-grid">
+      <div class="qb-card"><span class="rank-num">11</span><div class="qb-info"><div class="qb-name">Anthony Richardson</div><div class="qb-meta">#5 · Indianapolis Colts</div></div><span class="team-badge">IND</span></div>
+      <div class="qb-card"><span class="rank-num">12</span><div class="qb-info"><div class="qb-name">Jayden Daniels</div><div class="qb-meta">#5 · Washington Commanders</div></div><span class="team-badge">WSH</span></div>
+      <div class="qb-card"><span class="rank-num">13</span><div class="qb-info"><div class="qb-name">Sam Darnold</div><div class="qb-meta">#14 · Minnesota Vikings</div></div><span class="team-badge">MIN</span></div>
+      <div class="qb-card"><span class="rank-num">14</span><div class="qb-info"><div class="qb-name">Matthew Stafford</div><div class="qb-meta">#9 · Los Angeles Rams</div></div><span class="team-badge">LAR</span></div>
+      <div class="qb-card"><span class="rank-num">15</span><div class="qb-info"><div class="qb-name">Baker Mayfield</div><div class="qb-meta">#6 · Tampa Bay Buccaneers</div></div><span class="team-badge">TB</span></div>
+      <div class="qb-card"><span class="rank-num">16</span><div class="qb-info"><div class="qb-name">Geno Smith</div><div class="qb-meta">#7 · Seattle Seahawks</div></div><span class="team-badge">SEA</span></div>
+      <div class="qb-card"><span class="rank-num">17</span><div class="qb-info"><div class="qb-name">Drake Maye</div><div class="qb-meta">#10 · New England Patriots</div></div><span class="team-badge">NE</span></div>
+      <div class="qb-card"><span class="rank-num">18</span><div class="qb-info"><div class="qb-name">Caleb Williams</div><div class="qb-meta">#18 · Chicago Bears</div></div><span class="team-badge">CHI</span></div>
+    </div>
+  </div>
+
+  <!-- ── AVERAGE ─────────────────────────────────── -->
+  <div class="tier-block tier-average">
+    <div class="tier-header">
+      <span class="tier-label">Average</span>
+      <div class="tier-line"></div>
+      <span class="tier-count">6 QBs</span>
+    </div>
+    <div class="qb-grid">
+      <div class="qb-card"><span class="rank-num">19</span><div class="qb-info"><div class="qb-name">Kirk Cousins</div><div class="qb-meta">#8 · Atlanta Falcons</div></div><span class="team-badge">ATL</span></div>
+      <div class="qb-card"><span class="rank-num">20</span><div class="qb-info"><div class="qb-name">Kyler Murray</div><div class="qb-meta">#1 · Arizona Cardinals</div></div><span class="team-badge">ARI</span></div>
+      <div class="qb-card"><span class="rank-num">21</span><div class="qb-info"><div class="qb-name">Derek Carr</div><div class="qb-meta">#4 · New Orleans Saints</div></div><span class="team-badge">NO</span></div>
+      <div class="qb-card"><span class="rank-num">22</span><div class="qb-info"><div class="qb-name">Russell Wilson</div><div class="qb-meta">#3 · Pittsburgh Steelers</div></div><span class="team-badge">PIT</span></div>
+      <div class="qb-card"><span class="rank-num">23</span><div class="qb-info"><div class="qb-name">Will Levis</div><div class="qb-meta">#8 · Tennessee Titans</div></div><span class="team-badge">TEN</span></div>
+      <div class="qb-card"><span class="rank-num">24</span><div class="qb-info"><div class="qb-name">Brock Purdy</div><div class="qb-meta">#13 · San Francisco 49ers</div></div><span class="team-badge">SF</span></div>
+    </div>
+  </div>
+
+  <!-- ── BELOW AVERAGE ───────────────────────────── -->
+  <div class="tier-block tier-below">
+    <div class="tier-header">
+      <span class="tier-label">Below Average</span>
+      <div class="tier-line"></div>
+      <span class="tier-count">5 QBs</span>
+    </div>
+    <div class="qb-grid">
+      <div class="qb-card"><span class="rank-num">25</span><div class="qb-info"><div class="qb-name">Daniel Jones</div><div class="qb-meta">#8 · New York Giants</div></div><span class="team-badge">NYG</span></div>
+      <div class="qb-card"><span class="rank-num">26</span><div class="qb-info"><div class="qb-name">Bryce Young</div><div class="qb-meta">#9 · Carolina Panthers</div></div><span class="team-badge">CAR</span></div>
+      <div class="qb-card"><span class="rank-num">27</span><div class="qb-info"><div class="qb-name">Zach Wilson</div><div class="qb-meta">#2 · New York Jets</div></div><span class="team-badge">NYJ</span></div>
+      <div class="qb-card"><span class="rank-num">28</span><div class="qb-info"><div class="qb-name">Jacoby Brissett</div><div class="qb-meta">#12 · Washington Commanders</div></div><span class="team-badge">WSH</span></div>
+      <div class="qb-card"><span class="rank-num">29</span><div class="qb-info"><div class="qb-name">Aidan O'Connell</div><div class="qb-meta">#4 · Las Vegas Raiders</div></div><span class="team-badge">LV</span></div>
+    </div>
+  </div>
+
+  <!-- ── REBUILDING ──────────────────────────────── -->
+  <div class="tier-block tier-rebuild">
+    <div class="tier-header">
+      <span class="tier-label">Rebuilding</span>
+      <div class="tier-line"></div>
+      <span class="tier-count">3 QBs</span>
+    </div>
+    <div class="qb-grid">
+      <div class="qb-card"><span class="rank-num">30</span><div class="qb-info"><div class="qb-name">Bo Nix</div><div class="qb-meta">#10 · Denver Broncos</div></div><span class="team-badge">DEN</span></div>
+      <div class="qb-card"><span class="rank-num">31</span><div class="qb-info"><div class="qb-name">Michael Penix Jr.</div><div class="qb-meta">#9 · Atlanta Falcons</div></div><span class="team-badge">ATL</span></div>
+      <div class="qb-card"><span class="rank-num">32</span><div class="qb-info"><div class="qb-name">Justin Fields</div><div class="qb-meta">#2 · Pittsburgh Steelers</div></div><span class="team-badge">PIT</span></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Personal rankings — not affiliated with the NFL. Edit freely.
+</footer>
+
+</body>
+</html>
